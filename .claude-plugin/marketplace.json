@@ -1,0 +1,6 @@
+{
+  "name": "yad-theme",
+  "description": "Claude Code mods by Yad-Tazheh",
+  "owner": { "name": "Yad-Tazheh" },
+  "plugins": [{ "name": "yad-theme", "source": "./" }]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "yad-theme",
+  "version": "1.0.0",
+  "description": "Yad theme for the Claude Code desktop app: a starfield backdrop, a dark cyan/orange palette, and a live session stats bar above the prompt.",
+  "author": { "name": "Yad-Tazheh", "url": "https://github.com/Yad-Tazheh" },
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "folder": {
+      "type": "string",
+      "title": "Folder",
+      "description": "Show the theme only in sessions inside this folder. Empty shows it in every session. The stats bar shows everywhere.",
+      "default": ""
+    }
+  }
+}
