@@ -50,10 +50,10 @@ const OUT_COLOR = '#00DBDB'
 const ACCENT_ORANGE = '#DB6E00'
 // Fixed grays instead of the theme's dim and gray, so every install draws the same
 const MUTED = '#8C8C8C'
-// The report's gauges: the theme's suggestion blue as measured (the fade needs hex), and a green of the same saturation and lightness;
+// The report's gauges: the theme's suggestion blue as measured (the fade needs hex), and a soft violet for context;
 // they still turn red when the cache misses or the context runs full
 const TOK_BAR = '#00B6DB'
-const CTX_BAR = '#00DB6E'
+const CTX_BAR = '#8B7CFF'
 const RULE = '#6B6B6B'
 
 const fmtTok = (n: number) =>
@@ -217,7 +217,7 @@ export const register: Register = on => {
     const ttft = s.ttftCount ? (s.ttftMs / s.ttftCount / 1000).toFixed(1) : '-'
     const hitColor = cacheHit >= 80 ? 'green' : cacheHit >= 50 ? 'yellow' : 'red'
     const ctxPct = c?.percent ?? 0
-    const ctxColor = ctxPct < 50 ? 'green' : ctxPct < 80 ? 'yellow' : 'red'
+    const ctxColor = ctxPct < 50 ? CTX_BAR : ctxPct < 80 ? 'yellow' : 'red'
     // TOKENS and CONTEXT each keep one tone, in the bar and the report: red when bad
     const tokTone = hitColor === 'red' ? 'red' : TOK_BAR
     const ctxTone = ctxColor === 'red' ? 'red' : CTX_BAR
