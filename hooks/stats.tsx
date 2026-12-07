@@ -50,7 +50,7 @@ const OUT_COLOR = '#00DBDB'
 const ACCENT_ORANGE = '#DB6E00'
 // Fixed grays instead of the theme's dim and gray, so every install draws the same
 const MUTED = '#8C8C8C'
-// The report's gauges: the theme's suggestion blue as measured (the fade needs hex), and a soft violet for context;
+// The report's gauges: the theme's suggestion blue as measured (the fade needs hex), and a green of the same saturation and lightness;
 // they still turn red when the cache misses or the context runs full
 const TOK_BAR = '#00B6DB'
 const CTX_BAR = '#8B7CFF'
@@ -333,7 +333,7 @@ export const register: Register = on => {
 
     // The widest form that fits: meters and pulse first to go
     const total = (wideLeft: boolean, gauges: boolean) =>
-      width(brand(wideLeft)) + right(gauges).reduce((n, g) => n + width(g.label) + GAP, 0) + 6
+      width(brand(wideLeft)) + right(gauges).reduce((n, g) => n + width(g.label) + GAP, 0) + 10 // slack for emoji drawn wider than counted
     const room = (wideLeft: boolean, g: boolean) => !avail || total(wideLeft, g) <= avail
     // Gauges ride beside the percents only while live; standby shows the numbers alone.
     // Live, the gauges win over the long pulse: it shortens before they drop
@@ -341,7 +341,6 @@ export const register: Register = on => {
     const fits = room(true, gauges)
     const left = brand(fits)
     const groups = right(gauges)
-    const fill = Math.max(2, avail ? avail - total(fits, gauges) + 2 : 4)
     // Terminals without true color round the soft darks to navy or gray: go clear there
 
     const sep = (
@@ -428,20 +427,17 @@ export const register: Register = on => {
 
     return (
       <Box flexDirection="column" paddingX={1}>
-        <Box key="bar" flexDirection="row" flexWrap="wrap">
-          <Box key="open" flexGrow={1} flexDirection="row">
+        {/* One line always: the left side gives way before the time ever wraps */}
+        <Box key="bar" flexDirection="row" flexWrap="nowrap" overflow="hidden">
+          <Box key="open" flexGrow={1} flexShrink={1} flexDirection="row" overflow="hidden">
             <Box key="dot" flexShrink={0}>
               {/* No label: the colored child is what the button draws */}
               <Button key="dot" plain hover={{ bold: true }} onPress={() => update($, isPinned, v => !v)}>
                 <Text color={DOT_COLOR}>{dot}</Text>
               </Button>
             </Box>
-            <Text>{draw(left)}</Text>
-            {/* Opens or hides the filetree pane, as if /filetree were typed */}
-            <Button key="tree" plain hover={{ bold: true }} onPress={() => void $.command.run({ command: 'filetree' }).catch(() => $.ui.toast('filetree is not available'))}>
-              <Text color={DOT_COLOR}> 🗂 tree</Text>
-            </Button>
-            <Text>{' '.repeat(Math.max(2, fill - 8))}</Text>
+            {/* Flex pushes the groups right; no hand-counted padding to overflow */}
+            <Text wrap="truncate-end">{draw(left)}</Text>
           </Box>
           {groups.map(g => (
             // The hover card is a child of the keyed Box, pinned to its right edge
